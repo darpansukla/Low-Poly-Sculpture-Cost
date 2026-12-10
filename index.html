@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low Poly Sculpture Cost Calculator</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 15% 15%, #eef4ff 0%, #f7f8fa 45%, #edf1f7 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --accent: #0071e3;
+      --accent-dark: #005bb5;
+      --accent-soft: #eff6ff;
+      --accent-glow: rgba(0, 113, 227, 0.22);
+      --danger: #e11d48;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.55;
+      pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: #dbeafe;
+      top: -60px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: #e0e7ff;
+      bottom: -60px;
+      right: -40px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 18px) scale(1.06); }
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenEnter 0.45s var(--spring) forwards;
+    }
+
+    @keyframes screenEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px 26px;
+      box-shadow:
+        0 20px 45px -12px rgba(15, 23, 42, 0.08),
+        0 4px 12px -2px rgba(15, 23, 42, 0.03);
+    }
+
+    .screen-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 113, 227, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .screen-header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .screen-header p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .input-wrap {
+      position: relative;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .input-wrap:focus-within {
+      transform: translateY(-1px);
+    }
+
+    .field input[type="text"],
+    .field input[type="number"] {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--text-primary);
+      transition: all 0.25s var(--spring);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+    }
+
+    .field input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .field input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+
+    .glue-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .glue-btn {
+      position: relative;
+      padding: 16px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      transition:
+        transform 0.3s var(--bounce),
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .glue-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 113, 227, 0.4);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    .glue-btn:active {
+      transform: scale(0.96);
+    }
+
+    .glue-btn .check-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: all 0.3s var(--bounce);
+    }
+
+    .glue-btn .weight {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: color 0.2s ease;
+    }
+
+    .glue-btn .price {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f1f5f9;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-top: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .glue-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px -6px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .glue-btn.active .check-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .glue-btn.active .weight {
+      color: var(--accent);
+    }
+
+    .glue-btn.active .price {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      text-align: center;
+      display: none;
+    }
+
+    .error-msg.shake {
+      display: block;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .btn-primary {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, #0077ed 0%, #0062c4 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px -6px rgba(0, 113, 227, 0.45);
+      transition:
+        transform 0.3s var(--bounce),
+        box-shadow 0.25s ease,
+        filter 0.2s ease;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+      );
+      transition: left 0.6s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(0, 113, 227, 0.55);
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:hover::after {
+      left: 140%;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97) translateY(0);
+      box-shadow: 0 6px 14px -4px rgba(0, 113, 227, 0.4);
+    }
+
+    .btn-primary svg {
+      transition: transform 0.25s var(--spring);
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* Screen 2: Quotation Sheet */
+    #quotation-capture {
+      background: var(--surface-solid);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 26px;
+      padding: 30px 26px;
+      box-shadow:
+        0 20px 45px -12px rgba(15, 23, 42, 0.08),
+        0 4px 12px -2px rgba(15, 23, 42, 0.03);
+    }
+
+    .bill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1.5px dashed #cbd5e1;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+
+    .bill-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .bill-meta {
+      text-align: right;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th:last-child,
+    td:last-child {
+      text-align: right;
+    }
+
+    /* Default visible so html2canvas always captures 100% opacity */
+    tbody tr {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .screen.active tbody tr {
+      animation: rowReveal 0.4s var(--spring) backwards;
+    }
+
+    .screen.active tbody tr:nth-child(1) { animation-delay: 0.05s; }
+    .screen.active tbody tr:nth-child(2) { animation-delay: 0.10s; }
+    .screen.active tbody tr:nth-child(3) { animation-delay: 0.15s; }
+    .screen.active tbody tr:nth-child(4) { animation-delay: 0.20s; }
+    .screen.active tbody tr:nth-child(5) { animation-delay: 0.25s; }
+    .screen.active tbody tr:nth-child(6) { animation-delay: 0.30s; }
+
+    @keyframes rowReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    td {
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .item-name {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .item-sub {
+      display: block;
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .amount-col {
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total-box {
+      background: #f8fafc;
+      border: 1.5px solid rgba(0, 113, 227, 0.22);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .total-amount {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0071e3;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bill-footer {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-back {
+      background: #ffffff;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition:
+        transform 0.3s var(--bounce),
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: #f8fafc;
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .btn-back:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <div class="app-wrapper">
+
+    <!-- SCREEN 1: INPUT FORM -->
+    <div id="screen1" class="screen active">
+      <div class="card">
+        <div class="screen-header">
+          <div class="step-pill">
+            <span class="step-dot"></span>
+            Step 1 of 2
+          </div>
+          <h1>Low Poly Sculpture Cost</h1>
+          <p>Enter specifications to generate material quotation</p>
+        </div>
+
+        <div class="field">
+          <label for="sculptureName">Sculpture Name</label>
+          <div class="input-wrap">
+            <input type="text" id="sculptureName" placeholder="Enter sculpture name" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mainPage">Main Page (Count)</label>
+          <div class="input-wrap">
+            <input type="number" id="mainPage" min="1" placeholder="Enter number of pages" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Glue Quantity</label>
+          <div class="glue-options">
+            <button type="button" class="glue-btn" id="glue100" onclick="selectGlue(100)">
+              <span class="check-badge">✓</span>
+              <span class="weight">100 gm</span>
+              <span class="price">₹60</span>
+            </button>
+            <button type="button" class="glue-btn" id="glue200" onclick="selectGlue(200)">
+              <span class="check-badge">✓</span>
+              <span class="weight">200 gm</span>
+              <span class="price">₹120</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="error-msg" id="errorMsg">Please enter Main Page count and select Glue Quantity.</div>
+
+        <button type="button" class="btn-primary" onclick="calculateAndShowBill()">
+          <span>Calculate Materials Cost</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: QUOTATION DETAILS -->
+    <div id="screen2" class="screen">
+      <div id="quotation-capture">
+        <div class="bill-header">
+          <div>
+            <div class="step-pill">Material Quotation</div>
+            <div class="bill-title" id="billSculptureName">Untitled Sculpture</div>
+          </div>
+          <div class="bill-meta">
+            <div id="billDate"></div>
+            <div>Itemized Estimate</div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Item & Calculation Details</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="item-name">Main Page Processing</span>
+                <span class="item-sub" id="mainPageFormula"></span>
+              </td>
+              <td class="amount-col" id="mainPageCost">₹0</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-name">A1 Size Page</span>
+                <span class="item-sub" id="a1PageFormula"></span>
+              </td>
+              <td class="amount-col" id="a1PageCost">₹0</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-name">Adhesive / Glue</span>
+                <span class="item-sub" id="glueFormula"></span>
+              </td>
+              <td class="amount-col" id="glueCost">₹0</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-name">White Colour (2 Units)</span>
+                <span class="item-sub">2 × ₹50</span>
+              </td>
+              <td class="amount-col">₹100</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-name">Black Colour (1 Unit)</span>
+                <span class="item-sub">1 × ₹50</span>
+              </td>
+              <td class="amount-col">₹50</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-name">Masking Tape & Etc.</span>
+                <span class="item-sub">Workshop consumables</span>
+              </td>
+              <td class="amount-col">₹40</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="total-box">
+          <span class="total-label">Total Material Cost</span>
+          <span class="total-amount" id="totalAmount">₹0</span>
+        </div>
+
+        <div class="bill-footer">
+          Low Poly Sculpture Material Cost Estimate
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-back" onclick="goBack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Edit</span>
+        </button>
+        <button type="button" class="btn-primary" id="downloadBtn" onclick="downloadQuotation()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="downloadBtnText">Download Image</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let selectedGlueGrams = null;
+
+    function selectGlue(grams) {
+      selectedGlueGrams = grams;
+      document.getElementById("glue100").classList.toggle("active", grams === 100);
+      document.getElementById("glue200").classList.toggle("active", grams === 200);
+      const err = document.getElementById("errorMsg");
+      err.classList.remove("shake");
+      err.style.display = "none";
+    }
+
+    function formatINR(value) {
+      return "₹" + Math.round(value).toLocaleString("en-IN");
+    }
+
+    function animateValue(element, endValue, duration = 600) {
+      const startTime = performance.now();
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const current = endValue * easeOut;
+        element.textContent = formatINR(current);
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          element.textContent = formatINR(endValue);
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    function calculateAndShowBill() {
+      const nameInput = document.getElementById("sculptureName").value.trim();
+      const mainRaw = document.getElementById("mainPage").value;
+      const pages = Number(mainRaw);
+      const err = document.getElementById("errorMsg");
+
+      if (!mainRaw || pages <= 0 || !selectedGlueGrams) {
+        err.classList.remove("shake");
+        void err.offsetWidth;
+        err.classList.add("shake");
+        return;
+      }
+
+      err.classList.remove("shake");
+      err.style.display = "none";
+
+      document.getElementById("billDate").textContent = new Date().toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+      document.getElementById("billSculptureName").textContent = nameInput || "Untitled Sculpture";
+
+      const mainCost = ((pages * 9) + 2) * 5;
+      document.getElementById("mainPageFormula").textContent =
+        `${pages} pages → ((${pages} × 9) + 2) × ₹5`;
+      document.getElementById("mainPageCost").textContent = formatINR(mainCost);
+
+      const a1Cost = pages * 30;
+      document.getElementById("a1PageFormula").textContent =
+        `${pages} pages (Auto-matched) × ₹30`;
+      document.getElementById("a1PageCost").textContent = formatINR(a1Cost);
+
+      const glueCost = selectedGlueGrams === 100 ? 60 : 120;
+      document.getElementById("glueFormula").textContent =
+        `${selectedGlueGrams} gm pack`;
+      document.getElementById("glueCost").textContent = formatINR(glueCost);
+
+      const total = mainCost + a1Cost + glueCost + 100 + 50 + 40;
+
+      document.getElementById("screen1").classList.remove("active");
+      document.getElementById("screen2").classList.add("active");
+
+      animateValue(document.getElementById("totalAmount"), total, 650);
+    }
+
+    function goBack() {
+      document.getElementById("screen2").classList.remove("active");
+      document.getElementById("screen1").classList.add("active");
+    }
+
+    function downloadQuotation() {
+      const target = document.getElementById("quotation-capture");
+      const rawName = document.getElementById("sculptureName").value.trim() || "Low-Poly-Sculpture";
+      const safeFileName = rawName.replace(/[^a-z0-9\-_]+/gi, "-");
+      const btnText = document.getElementById("downloadBtnText");
+
+      btnText.textContent = "Saving PNG...";
+
+      // Ensure animations are complete before capturing
+      const rows = target.querySelectorAll("tbody tr");
+      rows.forEach((row) => {
+        row.style.animation = "none";
+        row.style.opacity = "1";
+        row.style.transform = "none";
+      });
+
+      html2canvas(target, {
+        scale: 2,
+        backgroundColor: "#ffffff",
+        useCORS: true,
+        logging: false,
+        onclone: (clonedDoc) => {
+          const clonedTarget = clonedDoc.getElementById("quotation-capture");
+          clonedTarget.style.backdropFilter = "none";
+          clonedTarget.style.webkitBackdropFilter = "none";
+          clonedTarget.style.boxShadow = "none";
+          clonedTarget.style.backgroundColor = "#ffffff";
+
+          clonedTarget.querySelectorAll("*").forEach((el) => {
+            el.style.animation = "none";
+            el.style.opacity = "1";
+          });
+        }
+      }).then((canvas) => {
+        const link = document.createElement("a");
+        link.download = `Quotation-${safeFileName}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+        btnText.textContent = "Saved!";
+        setTimeout(() => {
+          btnText.textContent = "Download Image";
+        }, 1600);
+      });
+    }
+  </script>
+
+</body>
+</html>
