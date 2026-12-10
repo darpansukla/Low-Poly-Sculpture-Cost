@@ -444,7 +444,6 @@
       text-align: right;
     }
 
-    /* Default visible so html2canvas always captures 100% opacity */
     tbody tr {
       opacity: 1;
       transform: translateY(0);
@@ -673,17 +672,17 @@
             </tr>
             <tr>
               <td>
-                <span class="item-name">White Colour (2 Units)</span>
-                <span class="item-sub">2 × ₹50</span>
+                <span class="item-name">White Colour (2 Bottles)</span>
+                <span class="item-sub">2 × ₹25 per bottle</span>
               </td>
-              <td class="amount-col">₹100</td>
+              <td class="amount-col">₹50</td>
             </tr>
             <tr>
               <td>
-                <span class="item-name">Black Colour (1 Unit)</span>
-                <span class="item-sub">1 × ₹50</span>
+                <span class="item-name">Black Colour (1 Bottle)</span>
+                <span class="item-sub">1 × ₹25 per bottle</span>
               </td>
-              <td class="amount-col">₹50</td>
+              <td class="amount-col">₹25</td>
             </tr>
             <tr>
               <td>
@@ -797,7 +796,8 @@
         `${selectedGlueGrams} gm pack`;
       document.getElementById("glueCost").textContent = formatINR(glueCost);
 
-      const total = mainCost + a1Cost + glueCost + 100 + 50 + 40;
+      // Total Cost: Main + A1 + Glue + White (2 * 25 = 50) + Black (1 * 25 = 25) + Masking Tape (40)
+      const total = mainCost + a1Cost + glueCost + 50 + 25 + 40;
 
       document.getElementById("screen1").classList.remove("active");
       document.getElementById("screen2").classList.add("active");
@@ -818,7 +818,6 @@
 
       btnText.textContent = "Saving PNG...";
 
-      // Ensure animations are complete before capturing
       const rows = target.querySelectorAll("tbody tr");
       rows.forEach((row) => {
         row.style.animation = "none";
