@@ -18,7 +18,10 @@
       --accent-dark: #005bb5;
       --accent-soft: #eff6ff;
       --accent-glow: rgba(0, 113, 227, 0.22);
+      --success: #059669;
+      --success-soft: #ecfdf5;
       --danger: #e11d48;
+      --danger-soft: #fff1f2;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
       --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -77,7 +80,7 @@
 
     .app-wrapper {
       width: 100%;
-      max-width: 500px;
+      max-width: 540px;
     }
 
     .screen {
@@ -106,7 +109,7 @@
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 32px 26px;
+      padding: 30px 24px;
       box-shadow:
         0 20px 45px -12px rgba(15, 23, 42, 0.08),
         0 4px 12px -2px rgba(15, 23, 42, 0.03);
@@ -114,7 +117,7 @@
 
     .screen-header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .step-pill {
@@ -130,7 +133,7 @@
       border: 1px solid rgba(0, 113, 227, 0.14);
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .step-dot {
@@ -147,20 +150,20 @@
     }
 
     .screen-header h1 {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 700;
       letter-spacing: -0.025em;
       color: var(--text-primary);
     }
 
     .screen-header p {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-secondary);
       margin-top: 4px;
     }
 
     .field {
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .field label {
@@ -170,6 +173,12 @@
       letter-spacing: 0.01em;
       margin-bottom: 8px;
       color: var(--text-primary);
+    }
+
+    .label-opt {
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-size: 12px;
     }
 
     .input-wrap {
@@ -184,7 +193,7 @@
     .field input[type="text"],
     .field input[type="number"] {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 15px;
       font-size: 15px;
       font-weight: 500;
       border: 1.5px solid var(--border);
@@ -210,15 +219,118 @@
       box-shadow: 0 0 0 4px var(--accent-glow);
     }
 
-    .glue-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    /* Sculpture Image Upload Dropzone */
+    .upload-box {
+      position: relative;
+      border: 1.5px dashed rgba(0, 113, 227, 0.35);
+      border-radius: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s var(--spring);
     }
 
-    .glue-btn {
+    .upload-box:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .upload-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .upload-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      flex-shrink: 0;
+    }
+
+    .upload-preview-wrap {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .upload-preview-wrap.has-img {
+      display: flex;
+    }
+
+    .upload-preview-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .upload-file-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .upload-file-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .upload-file-sub {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .btn-remove-img {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s var(--bounce);
+    }
+
+    .btn-remove-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Size Selector Pills (4, 8, 9 Page) */
+    .size-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .option-card {
       position: relative;
-      padding: 16px 14px;
+      padding: 13px 8px;
       border: 1.5px solid var(--border);
       border-radius: 16px;
       background: #ffffff;
@@ -229,29 +341,28 @@
         border-color 0.25s ease,
         background-color 0.25s ease,
         box-shadow 0.25s ease;
-      overflow: hidden;
     }
 
-    .glue-btn:hover {
+    .option-card:hover {
       transform: translateY(-2px);
       border-color: rgba(0, 113, 227, 0.4);
       box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
     }
 
-    .glue-btn:active {
+    .option-card:active {
       transform: scale(0.96);
     }
 
-    .glue-btn .check-badge {
+    .option-card .check-badge {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 18px;
-      height: 18px;
+      top: 8px;
+      right: 8px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       background: var(--accent);
       color: #fff;
-      font-size: 11px;
+      font-size: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -260,45 +371,98 @@
       transition: all 0.3s var(--bounce);
     }
 
-    .glue-btn .weight {
+    .option-card .title-val {
       display: block;
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-primary);
       transition: color 0.2s ease;
     }
 
-    .glue-btn .price {
+    .option-card .sub-val {
       display: inline-block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
       background: #f1f5f9;
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      margin-top: 6px;
+      margin-top: 5px;
       transition: all 0.2s ease;
     }
 
-    .glue-btn.active {
+    .option-card.active {
       background: var(--accent-soft);
       border-color: var(--accent);
       box-shadow: 0 8px 22px -6px var(--accent-glow);
       transform: translateY(-2px);
     }
 
-    .glue-btn.active .check-badge {
+    .option-card.active .check-badge {
       opacity: 1;
       transform: scale(1);
     }
 
-    .glue-btn.active .weight {
+    .option-card.active .title-val {
       color: var(--accent);
     }
 
-    .glue-btn.active .price {
+    .option-card.active .sub-val {
       background: var(--accent);
       color: #ffffff;
+    }
+
+    .glue-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Materials Availability Toggle */
+    .avail-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .avail-btn {
+      position: relative;
+      padding: 13px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition:
+        transform 0.3s var(--bounce),
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .avail-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .avail-btn:active {
+      transform: scale(0.96);
+    }
+
+    .avail-btn.active-yes {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.22);
+    }
+
+    .avail-btn.active-no {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.2);
     }
 
     .error-msg {
@@ -332,7 +496,7 @@
       color: #ffffff;
       border: none;
       border-radius: 14px;
-      padding: 16px 20px;
+      padding: 15px 20px;
       font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.01em;
@@ -380,20 +544,190 @@
       box-shadow: 0 6px 14px -4px rgba(0, 113, 227, 0.4);
     }
 
-    .btn-primary svg {
-      transition: transform 0.25s var(--spring);
+    /* Screen 2 Layout */
+    .screen2-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .btn-primary:hover svg {
-      transform: translateX(3px);
+    .top-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    /* Screen 2: Quotation Sheet */
-    #quotation-capture {
-      background: var(--surface-solid);
+    .btn-back-top {
+      background: #ffffff;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition:
+        transform 0.3s var(--bounce),
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .btn-back-top:hover {
+      background: #f8fafc;
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .btn-back-top:active {
+      transform: scale(0.96);
+    }
+
+    .export-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ============================================================
+       IMAGE 1: PREMIUM PRODUCT SUMMARY CARD
+       (Top Sculpture Name -> Exact Original Image -> Material Cost -> Remarks)
+       ============================================================ */
+    #summary-card-capture {
+      background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.1);
       border-radius: 26px;
-      padding: 30px 26px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow:
+        0 20px 45px -12px rgba(15, 23, 42, 0.08),
+        0 4px 12px -2px rgba(15, 23, 42, 0.03);
+    }
+
+    .card1-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0071e3;
+      background: #eff6ff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card1-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .card1-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+
+    /* Natural aspect ratio container — never stretches or crops the uploaded image */
+    .card1-image-frame {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card1-image-frame.no-image {
+      display: none;
+    }
+
+    .card1-image-frame img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 360px;
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+
+    .card1-price-panel {
+      background: #f8fafc;
+      border: 1.5px solid rgba(0, 113, 227, 0.2);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card1-price-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .card1-price-amount {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0071e3;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card1-status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .card1-status-badge.available {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1.5px solid #a7f3d0;
+    }
+
+    .card1-status-badge.unavailable {
+      background: #fff1f2;
+      color: #e11d48;
+      border: 1.5px solid #fecdd3;
+    }
+
+    /* ============================================================
+       IMAGE 2: FULL DETAILS QUOTATION SHEET
+       ============================================================ */
+    #quotation-capture {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 26px;
+      padding: 26px 24px;
       box-shadow:
         0 20px 45px -12px rgba(15, 23, 42, 0.08),
         0 4px 12px -2px rgba(15, 23, 42, 0.03);
@@ -404,15 +738,25 @@
       justify-content: space-between;
       align-items: flex-start;
       border-bottom: 1.5px dashed #cbd5e1;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 12px;
     }
 
     .bill-title {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #0f172a;
+      word-break: break-word;
+    }
+
+    .bill-size-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
     }
 
     .bill-meta {
@@ -420,12 +764,13 @@
       font-size: 12px;
       color: #475569;
       font-weight: 500;
+      flex-shrink: 0;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     th {
@@ -444,35 +789,8 @@
       text-align: right;
     }
 
-    tbody tr {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .screen.active tbody tr {
-      animation: rowReveal 0.4s var(--spring) backwards;
-    }
-
-    .screen.active tbody tr:nth-child(1) { animation-delay: 0.05s; }
-    .screen.active tbody tr:nth-child(2) { animation-delay: 0.10s; }
-    .screen.active tbody tr:nth-child(3) { animation-delay: 0.15s; }
-    .screen.active tbody tr:nth-child(4) { animation-delay: 0.20s; }
-    .screen.active tbody tr:nth-child(5) { animation-delay: 0.25s; }
-    .screen.active tbody tr:nth-child(6) { animation-delay: 0.30s; }
-
-    @keyframes rowReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     td {
-      padding: 12px 0;
+      padding: 10px 0;
       border-bottom: 1px solid #f1f5f9;
       vertical-align: top;
       font-size: 14px;
@@ -497,11 +815,21 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .remarks-text-avail {
+      color: #059669;
+      font-weight: 700;
+    }
+
+    .remarks-text-unavail {
+      color: #e11d48;
+      font-weight: 700;
+    }
+
     .total-box {
       background: #f8fafc;
       border: 1.5px solid rgba(0, 113, 227, 0.22);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -522,47 +850,45 @@
     }
 
     .bill-footer {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 11px;
       color: #64748b;
       text-align: center;
       font-weight: 500;
     }
 
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 12px;
-      margin-top: 18px;
+    .dl-btn-wrap {
+      margin-top: 12px;
     }
 
-    .btn-back {
-      background: #ffffff;
-      color: var(--text-primary);
-      border: 1.5px solid var(--border);
+    .btn-secondary-dl {
+      width: 100%;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
       border-radius: 14px;
-      padding: 15px 16px;
-      font-size: 14px;
+      padding: 15px 20px;
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.28);
       transition:
         transform 0.3s var(--bounce),
-        background-color 0.2s ease,
-        border-color 0.2s ease;
+        box-shadow 0.25s ease,
+        background-color 0.2s ease;
     }
 
-    .btn-back:hover {
-      background: #f8fafc;
-      border-color: var(--border-strong);
+    .btn-secondary-dl:hover {
+      background: #1e293b;
       transform: translateY(-2px);
     }
 
-    .btn-back:active {
-      transform: scale(0.96);
+    .btn-secondary-dl:active {
+      transform: scale(0.97);
     }
   </style>
 </head>
@@ -593,32 +919,90 @@
         </div>
 
         <div class="field">
+          <label>Sculpture Image <span class="label-opt">(Optional)</span></label>
+          <div class="upload-box" id="uploadBox" onclick="triggerFileUpload()">
+            <input type="file" id="sculptureImageInput" accept="image/*" onchange="handleImageUpload(event)" />
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <div class="upload-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+              <span>Upload sculpture photo</span>
+            </div>
+            <div class="upload-preview-wrap" id="uploadPreviewWrap">
+              <img id="uploadPreviewImg" class="upload-preview-img" src="" alt="Preview" />
+              <div class="upload-file-info">
+                <div class="upload-file-name" id="uploadFileName">sculpture.jpg</div>
+                <div class="upload-file-sub">Image attached (Original ratio preserved)</div>
+              </div>
+              <button type="button" class="btn-remove-img" onclick="removeImage(event)">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
           <label for="mainPage">Main Page (Count)</label>
           <div class="input-wrap">
-            <input type="number" id="mainPage" min="1" placeholder="Enter number of pages" />
+            <input type="number" id="mainPage" min="1" placeholder="Enter number of pages" oninput="hideError()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Choose Size Sculpture</label>
+          <div class="size-options">
+            <button type="button" class="option-card" id="size4" onclick="selectSize(4, 'Small')">
+              <span class="check-badge">✓</span>
+              <span class="title-val">4 Page</span>
+              <span class="sub-val">Small</span>
+            </button>
+            <button type="button" class="option-card" id="size8" onclick="selectSize(8, 'Medium')">
+              <span class="check-badge">✓</span>
+              <span class="title-val">8 Page</span>
+              <span class="sub-val">Medium</span>
+            </button>
+            <button type="button" class="option-card" id="size9" onclick="selectSize(9, 'Little Bigger')">
+              <span class="check-badge">✓</span>
+              <span class="title-val">9 Page</span>
+              <span class="sub-val">Little Bigger</span>
+            </button>
           </div>
         </div>
 
         <div class="field">
           <label>Glue Quantity</label>
           <div class="glue-options">
-            <button type="button" class="glue-btn" id="glue100" onclick="selectGlue(100)">
+            <button type="button" class="option-card" id="glue100" onclick="selectGlue(100)">
               <span class="check-badge">✓</span>
-              <span class="weight">100 gm</span>
-              <span class="price">₹60</span>
+              <span class="title-val">100 gm</span>
+              <span class="sub-val">₹60</span>
             </button>
-            <button type="button" class="glue-btn" id="glue200" onclick="selectGlue(200)">
+            <button type="button" class="option-card" id="glue200" onclick="selectGlue(200)">
               <span class="check-badge">✓</span>
-              <span class="weight">200 gm</span>
-              <span class="price">₹120</span>
+              <span class="title-val">200 gm</span>
+              <span class="sub-val">₹120</span>
             </button>
           </div>
         </div>
 
-        <div class="error-msg" id="errorMsg">Please enter Main Page count and select Glue Quantity.</div>
+        <div class="field">
+          <label>Materials Availability</label>
+          <div class="avail-options">
+            <button type="button" class="avail-btn" id="availYes" onclick="selectAvailability('Available')">
+              ✓ Materials Available
+            </button>
+            <button type="button" class="avail-btn" id="availNo" onclick="selectAvailability('Not Available')">
+              ✕ Not Available
+            </button>
+          </div>
+        </div>
+
+        <div class="error-msg" id="errorMsg">Please enter Main Page count, Sculpture Size, Glue Quantity, and Materials Availability.</div>
 
         <button type="button" class="btn-primary" onclick="calculateAndShowBill()">
-          <span>Calculate Materials Cost</span>
+          <span>Calculate Cost</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
@@ -627,111 +1011,241 @@
       </div>
     </div>
 
-    <!-- SCREEN 2: QUOTATION DETAILS -->
+    <!-- SCREEN 2: DUAL DOWNLOADABLE CARDS -->
     <div id="screen2" class="screen">
-      <div id="quotation-capture">
-        <div class="bill-header">
-          <div>
-            <div class="step-pill">Material Quotation</div>
-            <div class="bill-title" id="billSculptureName">Untitled Sculpture</div>
+      <div class="screen2-stack">
+
+        <div class="top-nav-bar">
+          <button type="button" class="btn-back-top" onclick="goBack()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Edit Specifications</span>
+          </button>
+          <span class="step-pill" style="margin-bottom: 0;">2 Cards Ready</span>
+        </div>
+
+        <!-- =======================================================
+             IMAGE 1: SCULPTURE SUMMARY CARD
+             ======================================================= -->
+        <div>
+          <div class="export-section-label">
+            <span>Image 1 • Sculpture Summary Card</span>
           </div>
-          <div class="bill-meta">
-            <div id="billDate"></div>
-            <div>Itemized Estimate</div>
+
+          <div id="summary-card-capture">
+            <div class="card1-badge">Low Poly Sculpture</div>
+            <h2 class="card1-title" id="card1Title">Untitled Sculpture</h2>
+            <div class="card1-subtitle" id="card1SizeSubtitle">4 Page Edition (Small)</div>
+
+            <div class="card1-image-frame" id="card1ImageFrame">
+              <img id="card1SculptureImg" src="" alt="Sculpture Photo" />
+            </div>
+
+            <div class="card1-price-panel">
+              <span class="card1-price-label">Material Cost</span>
+              <div class="card1-price-amount" id="card1Price">₹0</div>
+            </div>
+
+            <div class="card1-status-badge available" id="card1StatusBadge">
+              ✓ Materials Available
+            </div>
+          </div>
+
+          <div class="dl-btn-wrap">
+            <button type="button" class="btn-primary" onclick="downloadCard('summary-card-capture', 'Card', 'dlBtn1Text')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="dlBtn1Text">Download Image 1 (Summary Card)</span>
+            </button>
           </div>
         </div>
 
-        <table>
-          <thead>
-            <tr>
-              <th>Item & Calculation Details</th>
-              <th>Amount</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <span class="item-name">Main Page Processing</span>
-                <span class="item-sub" id="mainPageFormula"></span>
-              </td>
-              <td class="amount-col" id="mainPageCost">₹0</td>
-            </tr>
-            <tr>
-              <td>
-                <span class="item-name">A1 Size Page</span>
-                <span class="item-sub" id="a1PageFormula"></span>
-              </td>
-              <td class="amount-col" id="a1PageCost">₹0</td>
-            </tr>
-            <tr>
-              <td>
-                <span class="item-name">Adhesive / Glue</span>
-                <span class="item-sub" id="glueFormula"></span>
-              </td>
-              <td class="amount-col" id="glueCost">₹0</td>
-            </tr>
-            <tr>
-              <td>
-                <span class="item-name">White Colour (2 Bottles)</span>
-                <span class="item-sub">2 × ₹25 per bottle</span>
-              </td>
-              <td class="amount-col">₹50</td>
-            </tr>
-            <tr>
-              <td>
-                <span class="item-name">Black Colour (1 Bottle)</span>
-                <span class="item-sub">1 × ₹25 per bottle</span>
-              </td>
-              <td class="amount-col">₹25</td>
-            </tr>
-            <tr>
-              <td>
-                <span class="item-name">Masking Tape & Etc.</span>
-                <span class="item-sub">Workshop consumables</span>
-              </td>
-              <td class="amount-col">₹40</td>
-            </tr>
-          </tbody>
-        </table>
+        <!-- =======================================================
+             IMAGE 2: FULL DETAILS QUOTATION BILL
+             ======================================================= -->
+        <div>
+          <div class="export-section-label">
+            <span>Image 2 • Full Cost Breakdown</span>
+          </div>
 
-        <div class="total-box">
-          <span class="total-label">Total Material Cost</span>
-          <span class="total-amount" id="totalAmount">₹0</span>
+          <div id="quotation-capture">
+            <div class="bill-header">
+              <div>
+                <div class="step-pill">Material Quotation</div>
+                <div class="bill-title" id="billSculptureName">Untitled Sculpture</div>
+                <div class="bill-size-tag" id="billSizeTag">Size: 4 Page (Small)</div>
+              </div>
+              <div class="bill-meta">
+                <div id="billDate"></div>
+                <div>Full Cost Details</div>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Full Material & Cost Details</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="item-name">Main Page Processing</span>
+                    <span class="item-sub" id="mainPageFormula"></span>
+                  </td>
+                  <td class="amount-col" id="mainPageCost">₹0</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="item-name">A1 Size Page</span>
+                    <span class="item-sub" id="a1PageFormula"></span>
+                  </td>
+                  <td class="amount-col" id="a1PageCost">₹0</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="item-name">Adhesive / Glue</span>
+                    <span class="item-sub" id="glueFormula"></span>
+                  </td>
+                  <td class="amount-col" id="glueCost">₹0</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="item-name">White Colour (2 Bottles)</span>
+                    <span class="item-sub">2 × ₹25 per bottle</span>
+                  </td>
+                  <td class="amount-col">₹50</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="item-name">Black Colour (1 Bottle)</span>
+                    <span class="item-sub">1 × ₹25 per bottle</span>
+                  </td>
+                  <td class="amount-col">₹25</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="item-name">Masking Tape & Etc.</span>
+                    <span class="item-sub">Workshop consumables</span>
+                  </td>
+                  <td class="amount-col">₹40</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="item-name">Remarks (Material Status)</span>
+                    <span class="item-sub">Stock & material availability</span>
+                  </td>
+                  <td class="amount-col" id="tableRemarksVal">Available</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="total-box">
+              <span class="total-label">Total Material Cost</span>
+              <span class="total-amount" id="totalAmount">₹0</span>
+            </div>
+
+            <div class="bill-footer">
+              Low Poly Sculpture Material Cost Quotation
+            </div>
+          </div>
+
+          <div class="dl-btn-wrap">
+            <button type="button" class="btn-secondary-dl" onclick="downloadCard('quotation-capture', 'Full-Details', 'dlBtn2Text')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="dlBtn2Text">Download Image 2 (Full Details)</span>
+            </button>
+          </div>
         </div>
 
-        <div class="bill-footer">
-          Low Poly Sculpture Material Cost Estimate
-        </div>
-      </div>
-
-      <div class="actions">
-        <button type="button" class="btn-back" onclick="goBack()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Edit</span>
-        </button>
-        <button type="button" class="btn-primary" id="downloadBtn" onclick="downloadQuotation()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span id="downloadBtnText">Download Image</span>
-        </button>
       </div>
     </div>
 
   </div>
 
   <script>
+    let selectedSizeMultiplier = null;
+    let selectedSizeLabel = "";
     let selectedGlueGrams = null;
+    let selectedAvailability = null;
+    let uploadedImageDataUrl = null;
+    let uploadedImageNaturalWidth = 0;
+    let uploadedImageNaturalHeight = 0;
+
+    function triggerFileUpload() {
+      document.getElementById("sculptureImageInput").click();
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        const probeImg = new Image();
+        probeImg.onload = function () {
+          uploadedImageNaturalWidth = probeImg.naturalWidth;
+          uploadedImageNaturalHeight = probeImg.naturalHeight;
+          uploadedImageDataUrl = dataUrl;
+
+          document.getElementById("uploadPreviewImg").src = uploadedImageDataUrl;
+          document.getElementById("uploadFileName").textContent = file.name;
+          document.getElementById("uploadPlaceholder").style.display = "none";
+          document.getElementById("uploadPreviewWrap").classList.add("has-img");
+        };
+        probeImg.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeImage(event) {
+      event.stopPropagation();
+      uploadedImageDataUrl = null;
+      uploadedImageNaturalWidth = 0;
+      uploadedImageNaturalHeight = 0;
+      document.getElementById("sculptureImageInput").value = "";
+      document.getElementById("uploadPreviewImg").src = "";
+      document.getElementById("uploadPreviewWrap").classList.remove("has-img");
+      document.getElementById("uploadPlaceholder").style.display = "flex";
+    }
+
+    function selectSize(multiplier, label) {
+      selectedSizeMultiplier = multiplier;
+      selectedSizeLabel = label;
+      document.getElementById("size4").classList.toggle("active", multiplier === 4);
+      document.getElementById("size8").classList.toggle("active", multiplier === 8);
+      document.getElementById("size9").classList.toggle("active", multiplier === 9);
+      hideError();
+    }
 
     function selectGlue(grams) {
       selectedGlueGrams = grams;
       document.getElementById("glue100").classList.toggle("active", grams === 100);
       document.getElementById("glue200").classList.toggle("active", grams === 200);
+      hideError();
+    }
+
+    function selectAvailability(status) {
+      selectedAvailability = status;
+      const yesBtn = document.getElementById("availYes");
+      const noBtn = document.getElementById("availNo");
+      yesBtn.classList.toggle("active-yes", status === "Available");
+      noBtn.classList.toggle("active-no", status === "Not Available");
+      hideError();
+    }
+
+    function hideError() {
       const err = document.getElementById("errorMsg");
       err.classList.remove("shake");
       err.style.display = "none";
@@ -764,66 +1278,103 @@
       const pages = Number(mainRaw);
       const err = document.getElementById("errorMsg");
 
-      if (!mainRaw || pages <= 0 || !selectedGlueGrams) {
+      if (!mainRaw || pages <= 0 || !selectedSizeMultiplier || !selectedGlueGrams || !selectedAvailability) {
         err.classList.remove("shake");
         void err.offsetWidth;
         err.classList.add("shake");
         return;
       }
 
-      err.classList.remove("shake");
-      err.style.display = "none";
+      hideError();
 
+      const sizeMult = selectedSizeMultiplier;
+      const sculptureTitle = nameInput || "Untitled Sculpture";
+      const isAvailable = selectedAvailability === "Available";
+
+      // --- Populate Image 1: Summary Card ---
+      document.getElementById("card1Title").textContent = sculptureTitle;
+      document.getElementById("card1SizeSubtitle").textContent = `${sizeMult} Page Edition (${selectedSizeLabel})`;
+
+      const card1ImgFrame = document.getElementById("card1ImageFrame");
+      const card1Img = document.getElementById("card1SculptureImg");
+      if (uploadedImageDataUrl) {
+        card1Img.src = uploadedImageDataUrl;
+        card1ImgFrame.classList.remove("no-image");
+      } else {
+        card1Img.src = "";
+        card1ImgFrame.classList.add("no-image");
+      }
+
+      const card1StatusBadge = document.getElementById("card1StatusBadge");
+      if (isAvailable) {
+        card1StatusBadge.textContent = "✓ Materials Available";
+        card1StatusBadge.className = "card1-status-badge available";
+      } else {
+        card1StatusBadge.textContent = "✕ Materials Not Available";
+        card1StatusBadge.className = "card1-status-badge unavailable";
+      }
+
+      // --- Populate Image 2: Full Details Quotation ---
       document.getElementById("billDate").textContent = new Date().toLocaleDateString("en-IN", {
         day: "2-digit",
         month: "short",
         year: "numeric"
       });
-      document.getElementById("billSculptureName").textContent = nameInput || "Untitled Sculpture";
+      document.getElementById("billSculptureName").textContent = sculptureTitle;
+      document.getElementById("billSizeTag").textContent = `Size: ${sizeMult} Page (${selectedSizeLabel})`;
 
-      const mainCost = ((pages * 9) + 2) * 5;
+      const tableRemarksVal = document.getElementById("tableRemarksVal");
+      if (isAvailable) {
+        tableRemarksVal.textContent = "Materials Available";
+        tableRemarksVal.className = "amount-col remarks-text-avail";
+      } else {
+        tableRemarksVal.textContent = "Not Available";
+        tableRemarksVal.className = "amount-col remarks-text-unavail";
+      }
+
+      // 1. Main Page Cost: ((pages * sizeMult) + 2) * 5
+      const mainCost = ((pages * sizeMult) + 2) * 5;
       document.getElementById("mainPageFormula").textContent =
-        `${pages} pages → ((${pages} × 9) + 2) × ₹5`;
+        `${pages} pages → ((${pages} × ${sizeMult}) + 2) × ₹5`;
       document.getElementById("mainPageCost").textContent = formatINR(mainCost);
 
+      // 2. A1 Size Page Cost (Auto-matched to Main Page): pages * 30
       const a1Cost = pages * 30;
       document.getElementById("a1PageFormula").textContent =
         `${pages} pages (Auto-matched) × ₹30`;
       document.getElementById("a1PageCost").textContent = formatINR(a1Cost);
 
+      // 3. Glue Cost
       const glueCost = selectedGlueGrams === 100 ? 60 : 120;
       document.getElementById("glueFormula").textContent =
         `${selectedGlueGrams} gm pack`;
       document.getElementById("glueCost").textContent = formatINR(glueCost);
 
-      // Total Cost: Main + A1 + Glue + White (2 * 25 = 50) + Black (1 * 25 = 25) + Masking Tape (40)
+      // 4. Total Cost: Main + A1 + Glue + White (2 * 25 = 50) + Black (1 * 25 = 25) + Masking Tape (40)
       const total = mainCost + a1Cost + glueCost + 50 + 25 + 40;
 
       document.getElementById("screen1").classList.remove("active");
       document.getElementById("screen2").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
 
+      animateValue(document.getElementById("card1Price"), total, 650);
       animateValue(document.getElementById("totalAmount"), total, 650);
     }
 
     function goBack() {
       document.getElementById("screen2").classList.remove("active");
       document.getElementById("screen1").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function downloadQuotation() {
-      const target = document.getElementById("quotation-capture");
+    function downloadCard(elementId, suffix, btnTextId) {
+      const target = document.getElementById(elementId);
       const rawName = document.getElementById("sculptureName").value.trim() || "Low-Poly-Sculpture";
       const safeFileName = rawName.replace(/[^a-z0-9\-_]+/gi, "-");
-      const btnText = document.getElementById("downloadBtnText");
+      const btnText = document.getElementById(btnTextId);
+      const originalLabel = btnText.textContent;
 
       btnText.textContent = "Saving PNG...";
-
-      const rows = target.querySelectorAll("tbody tr");
-      rows.forEach((row) => {
-        row.style.animation = "none";
-        row.style.opacity = "1";
-        row.style.transform = "none";
-      });
 
       html2canvas(target, {
         scale: 2,
@@ -831,11 +1382,31 @@
         useCORS: true,
         logging: false,
         onclone: (clonedDoc) => {
-          const clonedTarget = clonedDoc.getElementById("quotation-capture");
+          const clonedTarget = clonedDoc.getElementById(elementId);
           clonedTarget.style.backdropFilter = "none";
           clonedTarget.style.webkitBackdropFilter = "none";
           clonedTarget.style.boxShadow = "none";
           clonedTarget.style.backgroundColor = "#ffffff";
+
+          // Enforce exact natural aspect ratio inside html2canvas clone so image never stretches
+          const clonedImg = clonedTarget.querySelector("#card1SculptureImg");
+          if (clonedImg && uploadedImageNaturalWidth > 0 && uploadedImageNaturalHeight > 0) {
+            const maxBoxWidth = clonedTarget.clientWidth - 76;
+            const maxBoxHeight = 360;
+            const ratio = Math.min(
+              maxBoxWidth / uploadedImageNaturalWidth,
+              maxBoxHeight / uploadedImageNaturalHeight,
+              1
+            );
+            const exactW = Math.round(uploadedImageNaturalWidth * ratio);
+            const exactH = Math.round(uploadedImageNaturalHeight * ratio);
+
+            clonedImg.style.width = exactW + "px";
+            clonedImg.style.height = exactH + "px";
+            clonedImg.style.maxWidth = "none";
+            clonedImg.style.maxHeight = "none";
+            clonedImg.style.objectFit = "fill";
+          }
 
           clonedTarget.querySelectorAll("*").forEach((el) => {
             el.style.animation = "none";
@@ -844,13 +1415,13 @@
         }
       }).then((canvas) => {
         const link = document.createElement("a");
-        link.download = `Quotation-${safeFileName}.png`;
+        link.download = `${safeFileName}-${suffix}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
 
         btnText.textContent = "Saved!";
         setTimeout(() => {
-          btnText.textContent = "Download Image";
+          btnText.textContent = originalLabel;
         }, 1600);
       });
     }
